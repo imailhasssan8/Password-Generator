@@ -11,10 +11,10 @@
         <h1>Generate a<br><span>Random Password</span></h1>
          <div class="display">
             <input type="text" id ="password" placeholder="Password">
-            <img src="/images/copy.png">
+            <img src="/images/copy.png" onclick="copyPassword()">
          </div>
          <div>
-            <button onclick="createPassword()"><img src="images/generate.png" onclick="copyPassword()" >Generate Password</button>
+            <button onclick="createPassword()"><img src="./images/generate.png" > Generate Password </button>
          </div>
     </div>
 
@@ -25,27 +25,30 @@
         const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const lowerCase = "abcdefghijklmnopqrstuvwxyz";
         const number = "0123456789";
-        const symbol = "@#$%^&*()_+~|{}[]></=-";
+        const symbol = "@#$%^&*";
 
         const allChars = upperCase + lowerCase + number + symbol;
 
         function createPassword(){
             let password = "";
             password +=upperCase[Math.floor(Math.random() * upperCase.length)]; 
-            password +=lowerCase[Math.floor(Math.random() * upperCase.length)];
-            password +=number[Math.floor(Math.random() * upperCase.length)];
-            password +=symbol[Math.floor(Math.random() * upperCase.length)];
+            password +=lowerCase[Math.floor(Math.random() * lowerCase.length)];
+            password +=number[Math.floor(Math.random() * number.length)];
+            password +=symbol[Math.floor(Math.random() * symbol.length)];
 
-            while(length > password.length){
+            while(password.length < length){
                 password += allChars[Math.floor(Math.random() * allChars.length)]; 
             }
             passwordBox.value = password;
         }
 
         function copyPassword(){
-        
-            passwordBox.select();
-            document.execCommand("copy");
+            if(passwordBox.value===""){
+                alert("Generate Password Firs!")
+                return;
+            }
+            navigator.clipboard.writeText(passwordBox.value)
+            alert("password Copied")
         
         }
 
